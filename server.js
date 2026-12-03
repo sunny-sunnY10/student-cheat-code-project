@@ -12,9 +12,9 @@ const MB = 1024 * 1024, GB = 1024 * MB;
 
 // ---------- Settings (change with environment variables) ----------
 const PORT = +env.PORT || 3000;
-const DATA_DIR = path.resolve(env.DATA_DIR || path.join(__dirname, "private-data")); // never served to the web
-const MAX_FILE = (+env.MAX_FILE_MB || 5120) * MB;      // per file, default 5 GB
-const MAX_STORAGE = (+env.MAX_STORAGE_GB || 50) * GB;  // total on this server, default 50 GB
+const DATA_DIR = path.resolve(env.DATA_DIR || env.WEENY_DATA_DIR || path.join(__dirname, "private-data")); // never served to the web
+const MAX_FILE = (+env.MAX_FILE_MB || (env.WEENY_DATA_DIR ? 512 : 5120)) * MB;      // per file; smaller on the free public host
+const MAX_STORAGE = (+env.MAX_STORAGE_GB || (env.WEENY_DATA_DIR ? 4 : 50)) * GB;  // total on this server
 const MAX_FILES = +env.MAX_FILES || 50;                // files per code
 const MAX_TEXT = +env.MAX_TEXT || 100000;              // characters per message
 const TTL = (+env.EXPIRE_HOURS || 24) * 3600 * 1000;   // how long a code lives
