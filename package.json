@@ -1,0 +1,10 @@
+{
+  "name": "student-cheat-code",
+  "version": "2.0.0",
+  "description": "Private file and text sharing by short code, with an AI helper.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}

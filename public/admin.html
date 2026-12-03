@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Owner page – Student Cheat Code</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="blob b1"></div><div class="blob b2"></div>
+<main class="doc adm">
+<a class="back" href="/">← Back to the site</a>
+<h1>Owner page</h1>
+<p class="mut">See reports and remove content. You need the ADMIN_KEY you set on the server.</p>
+<input id="key" type="password" placeholder="Admin key" autocomplete="off">
+<button class="btn" id="load">Load reports</button>
+<div class="msg" id="info"></div>
+<table id="tbl" class="hide"><thead><tr><th>Time</th><th>Code</th><th>Reason</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<h2>Remove a code</h2>
+<input id="rm" maxlength="6" placeholder="Code to remove" autocomplete="off">
+<button class="btn danger" id="del">Delete this code</button>
+<div class="msg" id="dmsg"></div>
+</main>
+<script src="admin.js"></script>
+</body></html>

@@ -1,0 +1,22 @@
+# Optional: lets Render set everything up for you ("New + > Blueprint").
+# A persistent disk needs a paid Render plan; check Render's current pricing.
+services:
+  - type: web
+    name: student-cheat-code
+    runtime: node
+    plan: starter
+    buildCommand: echo "nothing to build"
+    startCommand: node server.js
+    disk:
+      name: scc-data
+      mountPath: /var/data
+      sizeGB: 50
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MAX_STORAGE_GB
+        value: "45"
+      - key: ANTHROPIC_API_KEY
+        sync: false

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Cheat Code – Share files, photos, videos and text with a code</title>
+<meta name="description" content="Send files, photos, videos, documents and text to any device with a short code. Private, encrypted, no sign-up. Includes a free AI helper.">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:title" content="Student Cheat Code">
+<meta property="og:description" content="Send anything to any device with a short code. Private, fast, no sign-up. Includes an AI helper.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+
+<header class="top">
+  <a class="logo" href="#top"><span>🎓</span> Student Cheat Code</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+    <button class="pill" id="navAi">🤖 Ask AI</button>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <span class="badge">Private · Encrypted · No sign-up</span>
+  <h1>Send anything.<br><span class="grad">Open it anywhere.</span></h1>
+  <p>Upload photos, videos, documents or code, get a short code, and open it on any device. Or just ask our AI helper.</p>
+  <div class="cta-row">
+    <a class="cta" href="#app">Start sharing</a>
+    <button class="cta ghost" id="heroAi">🤖 Ask AI</button>
+  </div>
+</section>
+
+<main id="app">
+  <div class="shell" id="shell">
+
+    <section id="home">
+      <div class="tiles">
+        <label class="tile t-up" id="dropTile" tabindex="0">
+          <input id="file" type="file" multiple hidden>
+          <span class="ico">📤</span><b>Upload file</b>
+          <small>Photos, videos, docs, Excel, code. Tap or drop files here.</small>
+        </label>
+        <button class="tile t-txt" id="bTxt"><span class="ico">💬</span><b>Send text</b><small>Type or paste a message</small></button>
+        <button class="tile t-get" id="bGet"><span class="ico">📥</span><b>Receive</b><small>Paste a code to get files or text</small></button>
+        <button class="tile t-ai" id="bAi"><span class="ico">🤖</span><b>Ask AI</b><small>Questions, web search, photo help</small></button>
+      </div>
+      <p class="hint" id="limits"></p>
+    </section>
+
+    <section id="sending" class="panel hide">
+      <h3>Uploading…</h3>
+      <div class="msg" id="stat"></div>
+      <div class="bar"><i id="bi"></i></div>
+      <div class="msg" id="pct">0%</div>
+      <button class="btn sec hide" id="retry">Back</button>
+    </section>
+
+    <section id="write" class="panel hide">
+      <button class="back" data-back>← Back</button>
+      <h3>Send text</h3>
+      <textarea id="txt" placeholder="Type or paste your message, notes, or code here…"></textarea>
+      <div class="cnt"><span id="n">0</span> characters</div>
+      <button class="btn" id="send" disabled>Get my code</button>
+      <div class="msg" id="wmsg"></div>
+    </section>
+
+    <section id="done" class="panel hide">
+      <div class="okmark">✓</div>
+      <div class="msg">Your code</div>
+      <div class="code" id="mycode">------</div>
+      <p class="msg">Open this site on any device, tap <b>Receive</b>, and enter the code. Or share the link below.</p>
+      <div class="row2">
+        <button class="btn" id="copyCode">Copy code</button>
+        <button class="btn" id="copyLink">Copy link</button>
+      </div>
+      <button class="btn sec" id="shareBtn">Share…</button>
+      <p class="msg" id="exp"></p>
+      <div class="row2">
+        <button class="btn sec" id="home1">Send more</button>
+        <button class="btn danger" id="del">Delete now</button>
+      </div>
+    </section>
+
+    <section id="recv" class="panel hide">
+      <button class="back" data-back>← Back</button>
+      <h3>Receive</h3>
+      <input id="rc" class="codein" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="6" placeholder="A7K2X9">
+      <div class="row2">
+        <button class="btn sec" id="paste">Paste code</button>
+        <button class="btn" id="find">Receive</button>
+      </div>
+      <div class="msg" id="rmsg"></div>
+      <div id="files" class="files"></div>
+      <button class="btn sec hide" id="dlAll">Download all</button>
+      <div class="out hide" id="out"></div>
+      <button class="btn sec hide" id="cpt">Copy message</button>
+      <button class="reportbtn hide" id="report">Report this content</button>
+    </section>
+
+    <section id="ai" class="panel hide">
+      <button class="back" data-back>← Back</button>
+      <h3>🤖 AI helper</h3>
+      <div class="warn hide" id="aiOff">The AI helper isn’t switched on yet. The site owner needs to add an API key (see README).</div>
+      <div class="log" id="log">
+        <div class="bub bot">Hi! Ask me anything: homework help, explanations, current news from the web, or send a photo of a problem.</div>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip">Explain photosynthesis simply</button>
+        <button class="chip">Latest tech news today</button>
+        <button class="chip">Help me write a study plan</button>
+      </div>
+      <div class="att hide" id="att"><img id="attImg" alt="Attached photo"><button id="attX" title="Remove">×</button></div>
+      <div class="composer">
+        <label class="iconbtn" title="Send a photo">📷<input id="aiFile" type="file" accept="image/*" hidden></label>
+        <textarea id="aiIn" rows="1" placeholder="Ask anything…"></textarea>
+        <button class="btn sendbtn" id="aiSend">Send</button>
+      </div>
+      <button class="link" id="aiClear">Clear chat</button>
+    </section>
+
+  </div>
+</main>
+
+<section class="band" id="how">
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><b>Upload or type</b><p>Pick files or paste text on your device.</p></div>
+    <div class="card"><span class="num">2</span><b>Get a code</b><p>You instantly receive a short code and a share link.</p></div>
+    <div class="card"><span class="num">3</span><b>Open it anywhere</b><p>Enter the code on another device to preview, play and download.</p></div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <h2>Why people like it</h2>
+  <div class="grid">
+    <div class="card"><b>🔒 Private by design</b><p>Everything is encrypted on the server. Nobody can browse the stored data.</p></div>
+    <div class="card"><b>🖼️ Original quality</b><p>Photos and videos are never compressed. Preview them, then download the exact original.</p></div>
+    <div class="card"><b>🚀 Large files</b><p>Send big videos and folders of files with one code.</p></div>
+    <div class="card"><b>🤖 Built-in AI</b><p>Ask questions, search the web, or send a photo for help.</p></div>
+    <div class="card"><b>🕒 Auto-delete</b><p>Codes expire on their own, or delete yours instantly.</p></div>
+    <div class="card"><b>📱 Works everywhere</b><p>Phone, tablet or computer. No app and no account.</p></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <h2>FAQ</h2>
+  <details><summary>Do I need an account?</summary><p>No. You only need the code or the link.</p></details>
+  <details><summary>How long does a code last?</summary><p id="faqTtl">It expires automatically after a day, or you can delete it right away.</p></details>
+  <details><summary>Is it private?</summary><p>Files are encrypted on the server and codes are random. Anyone who has your code can open what you shared, so keep it to the people you trust.</p></details>
+  <details><summary>Does the AI helper keep my chats?</summary><p>No chats are saved on this site. Your messages are sent to the AI service to get an answer.</p></details>
+</section>
+
+<footer>© 2026 Student Cheat Code · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
